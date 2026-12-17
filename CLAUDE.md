@@ -96,6 +96,22 @@ Event                    (timeline entries)
 
 Single user for v1, so there is no `userId`. Keep the schema easy to extend with one later.
 
+## Application card (board)
+
+A field is on the card only if it helps me recognise the application or decide what to do next at a glance.
+
+| Field | Display | If missing or long |
+|---|---|---|
+| `company` | Title, bold | One line, truncated |
+| `role` | Below the company | Up to two lines, then truncated |
+| `workMode` | Meta line, e.g. "Remote · London" | Always present |
+| `location` | Meta line, after the work mode | Optional: leave it out along with the "·" |
+| `appliedAt` | "Applied 1 Oct", muted | Optional: hide the line (e.g. Wishlist cards) |
+
+- The card also takes `id`, which is never displayed. It's for the link to the detail page (M6) and the drag ID (M5).
+- **Not on the card:** `status` (the column shows it), `notes` and `jobUrl` (detail page only), and a job description (not in the schema).
+- **Later, not M1:** an interview stage badge, and relative dates ("12 days ago"). Relative dates need the current time, which Cache Components doesn't allow in a prerendered page.
+
 ## Repo structure (target)
 
 ```
