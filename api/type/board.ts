@@ -15,7 +15,7 @@ export interface Application {
     role: string
     location?: string | null
     workMode: WorkMode
-    appliedAt: Date
+    appliedAt: Date | null
     status: ApplicationStatus
     jobUrl: string
 }

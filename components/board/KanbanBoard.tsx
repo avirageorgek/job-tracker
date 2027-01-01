@@ -15,11 +15,9 @@ export default function KanbanBoard({
 
     return (
         <>
-            <div className="w-full flex flex-row gap-4 mt-5 mr-2">
+            <div className="w-full flex flex-row gap-4 mt-5 mr-2 h-screen">
                 {
                     titleList.map((item) => {
-
-
                         return (
                             <BoardColumn key={item} title={item} applicationList={applicationByStatus[item]}/>
                         )
